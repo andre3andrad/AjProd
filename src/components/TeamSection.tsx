@@ -111,6 +111,7 @@ export default function TeamSection() {
     {
       id: 'gabriel',
       image: '/images/gabriel.jpg',
+      imagePosition: 'object-top',
       useTranslatedClients: true,
       hasStats: false,
       modalType: 'profile',
