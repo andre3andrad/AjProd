@@ -48,6 +48,13 @@ export default function TeamSection() {
 
   type ModalType = 'contact' | 'videos' | 'profile';
 
+  interface MemberVideo {
+    id: string;
+    views: string;
+    likes?: string;
+    title?: string;
+  }
+
   interface TeamMember {
     id: string;
     image: string;
@@ -55,17 +62,18 @@ export default function TeamSection() {
     clients?: string[];
     useTranslatedClients?: boolean;
     hasStats: boolean;
+    hasDetailedStats?: boolean;
     modalType: ModalType;
     email?: string;
     phone?: string;
     whatsappUrl?: string;
     instagram?: string;
     instagramUrl?: string;
-    videos: { id: string; views: string; likes: string }[];
+    videos: MemberVideo[];
     pillarIcons?: typeof Code2[];
   }
 
-  const teamMembers: TeamMember[] = [
+  const coreTeamMembers: TeamMember[] = [
     {
       id: 'andre',
       image: '/images/andre.jpg',
@@ -91,26 +99,14 @@ export default function TeamSection() {
       videos: []
     },
     {
-      id: 'bruno',
-      image: '/images/bruno.png',
-      clients: ['@Dumbck', '@SilverBlox_', '@PlayzKnoxy', '@Zoomy_prota'],
-      hasStats: true,
-      modalType: 'videos',
-      videos: [
-        { id: '9CN1pY9_rWA', views: '12.11M', likes: '706.3K' },
-        { id: '2LZe-XBr5QI', views: '10.65M', likes: '329.4K' }
-      ]
-    },
-    {
-      id: 'thammy',
-      image: '/images/thammy.png',
-      clients: ['@Silver', '@Chewy', '@Dave Blox', '@Vixy Blox'],
-      hasStats: true,
-      modalType: 'videos',
-      videos: [
-        { id: 'H5k4KVm3Mcw', views: '4.69M', likes: '31.1K' },
-        { id: 'c74FEFX5HlM', views: '4.55M', likes: '110.8K' }
-      ]
+      id: 'stefany',
+      image: '/images/stefany.jpg',
+      imagePosition: 'object-top',
+      useTranslatedClients: true,
+      hasStats: false,
+      modalType: 'profile',
+      videos: [],
+      pillarIcons: [TrendingUp, Share2, Target, BarChart3]
     },
     {
       id: 'gabriel',
@@ -120,25 +116,102 @@ export default function TeamSection() {
       modalType: 'profile',
       videos: [],
       pillarIcons: [Code2, Sparkles, Database, GitBranch]
-    },
-    {
-      id: 'stefany',
-      image: '/images/stefany.jpg',
-      imagePosition: 'object-top',
-      useTranslatedClients: true,
-      hasStats: false,
-      modalType: 'profile',
-      videos: [],
-      pillarIcons: [TrendingUp, Share2, Target, BarChart3]
     }
   ];
 
-  const selectedMember = teamMembers.find(m => m.id === activeMember);
+  const partnerEditors: TeamMember[] = [
+    {
+      id: 'thammy',
+      image: '/images/thammy.jpg',
+      imagePosition: 'object-top',
+      clients: ['@Silver', '@Chewy', '@Dave Blox', '@Vixy Blox'],
+      hasStats: true,
+      hasDetailedStats: true,
+      modalType: 'videos',
+      videos: [
+        { id: 'H5k4KVm3Mcw', views: '4.69M', likes: '31.1K' },
+        { id: 'c74FEFX5HlM', views: '4.55M', likes: '110.8K' }
+      ]
+    },
+    {
+      id: 'bruno',
+      image: '/images/bruno.png',
+      clients: ['@Dumbck', '@SilverBlox_', '@PlayzKnoxy', '@Zoomy_prota'],
+      hasStats: true,
+      hasDetailedStats: true,
+      modalType: 'videos',
+      videos: [
+        { id: '9CN1pY9_rWA', views: '12.11M', likes: '706.3K' },
+        { id: '2LZe-XBr5QI', views: '10.65M', likes: '329.4K' }
+      ]
+    },
+    {
+      id: 'elias',
+      image: '/images/elias.jpg',
+      imagePosition: 'object-top',
+      useTranslatedClients: true,
+      hasStats: true,
+      hasDetailedStats: false,
+      modalType: 'videos',
+      videos: [
+        { id: '9WD5VabXIlg', views: '7.98M', title: 'BACON Turns Into Steal an Egg BOSS!' },
+        { id: 'ixN_RVD3dBc', views: '6.34M', title: 'Steal an Egg, But ONLY FASTEST Get a DATE!' }
+      ]
+    }
+  ];
+
+  const allMembers = [...coreTeamMembers, ...partnerEditors];
+  const selectedMember = allMembers.find(m => m.id === activeMember);
   const selectedClients = selectedMember
     ? selectedMember.useTranslatedClients
       ? (t.raw(`${selectedMember.id}.clients`) as string[])
       : (selectedMember.clients ?? [])
     : [];
+
+  const renderMemberCard = (member: TeamMember, idx: number) => (
+    <motion.div
+      key={member.id}
+      initial={{ opacity: 0, scale: 0.85 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: idx * 0.1 }}
+      className="flex flex-col items-center cursor-pointer group w-full max-w-[260px] text-center"
+      onClick={() => setActiveMember(member.id)}
+    >
+      <div
+        className="relative w-44 h-44 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-white/10 group-hover:border-[#E8B04B] transition-colors duration-500 mb-6 shadow-2xl"
+        style={{ viewTransitionName: `team-image-${member.id}` }}
+      >
+        <img
+          src={member.image}
+          alt={t(`${member.id}.name`)}
+          className={`w-full h-full object-cover ${member.imagePosition ?? 'object-center'} transform group-hover:scale-105 transition-transform duration-700 bg-white/5`}
+          onError={(e) => e.currentTarget.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"}
+        />
+        <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+          {member.modalType === 'contact' ? (
+            <div className="flex flex-col items-center gap-1.5">
+              <MessageSquare className="text-[#E8B04B] w-9 h-9" />
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#E8B04B] bg-black/80 px-2.5 py-0.5 rounded-full border border-[#E8B04B]/30">
+                {t('hoverContact')}
+              </span>
+            </div>
+          ) : member.modalType === 'profile' ? (
+            <div className="flex flex-col items-center gap-1.5">
+              <UserCheck className="text-[#E8B04B] w-9 h-9" />
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#E8B04B] bg-black/80 px-2.5 py-0.5 rounded-full border border-[#E8B04B]/30">
+                {t('hoverProfile')}
+              </span>
+            </div>
+          ) : (
+            <PlayCircle className="text-[#E8B04B] w-12 h-12" />
+          )}
+        </div>
+      </div>
+      <h3 className="font-archivo font-bold text-2xl group-hover:text-[#E8B04B] transition-colors mb-2">{t(`${member.id}.name`)}</h3>
+      <p className="text-xs md:text-sm uppercase tracking-wider text-white/70 font-semibold leading-snug px-2">{t(`${member.id}.role`)}</p>
+    </motion.div>
+  );
 
   return (
     <section id="team" className="w-full bg-[#15171B] text-[#F4F2ED] py-24 md:py-32 relative overflow-hidden">
@@ -160,52 +233,32 @@ export default function TeamSection() {
           </h2>
         </motion.div>
 
-        {/* Team Grid / Circular Avatars */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 max-w-5xl mx-auto justify-items-center">
-          {teamMembers.map((member, idx) => (
-            <motion.div 
-              key={member.id}
-              initial={{ opacity: 0, scale: 0.85 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              className="flex flex-col items-center cursor-pointer group w-full max-w-[260px] text-center"
-              onClick={() => setActiveMember(member.id)}
-            >
-              <div 
-                className="relative w-44 h-44 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-white/10 group-hover:border-[#E8B04B] transition-colors duration-500 mb-6 shadow-2xl"
-                style={{ viewTransitionName: `team-image-${member.id}` }}
-              >
-                <img 
-                  src={member.image} 
-                  alt={t(`${member.id}.name`)} 
-                  className={`w-full h-full object-cover ${member.imagePosition ?? 'object-center'} transform group-hover:scale-105 transition-transform duration-700 bg-white/5`}
-                  onError={(e) => e.currentTarget.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"}
-                />
-                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  {member.modalType === 'contact' ? (
-                    <div className="flex flex-col items-center gap-1.5">
-                      <MessageSquare className="text-[#E8B04B] w-9 h-9" />
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#E8B04B] bg-black/80 px-2.5 py-0.5 rounded-full border border-[#E8B04B]/30">
-                        {t('hoverContact')}
-                      </span>
-                    </div>
-                  ) : member.modalType === 'profile' ? (
-                    <div className="flex flex-col items-center gap-1.5">
-                      <UserCheck className="text-[#E8B04B] w-9 h-9" />
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#E8B04B] bg-black/80 px-2.5 py-0.5 rounded-full border border-[#E8B04B]/30">
-                        {t('hoverProfile')}
-                      </span>
-                    </div>
-                  ) : (
-                    <PlayCircle className="text-[#E8B04B] w-12 h-12" />
-                  )}
-                </div>
-              </div>
-              <h3 className="font-archivo font-bold text-2xl group-hover:text-[#E8B04B] transition-colors mb-2">{t(`${member.id}.name`)}</h3>
-              <p className="text-xs md:text-sm uppercase tracking-wider text-white/70 font-semibold leading-snug px-2">{t(`${member.id}.role`)}</p>
-            </motion.div>
-          ))}
+        {/* Core Team Grid / Circular Avatars */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-8 lg:gap-8 max-w-7xl mx-auto justify-items-center">
+          {coreTeamMembers.map((member, idx) => renderMemberCard(member, idx))}
+        </div>
+
+        {/* Partner Editors Section */}
+        <div id="partner-editors" className="mt-24 md:mt-32 pt-20 border-t border-white/10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16 max-w-2xl mx-auto"
+          >
+            <p className="text-[#E8B04B] font-bold tracking-widest text-sm uppercase mb-4">{t('partnersSubtitle')}</p>
+            <h3 className="font-archivo font-black text-4xl md:text-6xl uppercase tracking-tighter mb-4">
+              {t('partnersTitle')}
+            </h3>
+            <p className="text-white/70 text-sm md:text-base font-inter leading-relaxed">
+              {t('partnersDescription')}
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 max-w-5xl mx-auto justify-items-center">
+            {partnerEditors.map((member, idx) => renderMemberCard(member, idx))}
+          </div>
         </div>
       </div>
 
@@ -258,14 +311,16 @@ export default function TeamSection() {
                           <span className="block text-[#E8B04B] font-black text-2xl">{t(`${selectedMember.id}.stats.views`)}</span>
                           <span className="text-xs uppercase tracking-wider opacity-60">Total Views</span>
                         </div>
-                        <div className="flex gap-4">
-                          <div className="bg-black/30 p-4 rounded-xl border border-white/5 flex-1">
-                            <span className="block text-white font-bold text-lg">{t(`${selectedMember.id}.stats.videos`)}</span>
+                        {selectedMember.hasDetailedStats && (
+                          <div className="flex gap-4">
+                            <div className="bg-black/30 p-4 rounded-xl border border-white/5 flex-1">
+                              <span className="block text-white font-bold text-lg">{t(`${selectedMember.id}.stats.videos`)}</span>
+                            </div>
+                            <div className="bg-black/30 p-4 rounded-xl border border-white/5 flex-1">
+                              <span className="block text-white font-bold text-lg">{t(`${selectedMember.id}.stats.likes`)}</span>
+                            </div>
                           </div>
-                          <div className="bg-black/30 p-4 rounded-xl border border-white/5 flex-1">
-                            <span className="block text-white font-bold text-lg">{t(`${selectedMember.id}.stats.likes`)}</span>
-                          </div>
-                        </div>
+                        )}
                       </div>
                     )}
 
@@ -564,15 +619,22 @@ export default function TeamSection() {
                                   allowFullScreen
                                 ></iframe>
                               </div>
-                              <div className="p-4 flex justify-between items-center bg-black/40">
-                                <div className="flex flex-col">
+                              <div className="p-4 flex justify-between items-center gap-3 bg-black/40">
+                                <div className="flex flex-col min-w-0">
+                                  {video.title && (
+                                    <span className="text-xs text-white/80 font-medium truncate mb-1" title={video.title}>
+                                      {video.title}
+                                    </span>
+                                  )}
                                   <span className="text-xs uppercase tracking-wider opacity-60 mb-1">Views</span>
                                   <span className="font-bold text-lg">{video.views}</span>
                                 </div>
-                                <div className="flex flex-col text-right">
-                                  <span className="text-xs uppercase tracking-wider opacity-60 mb-1">Likes</span>
-                                  <span className="font-bold text-lg text-[#E8B04B]">{video.likes}</span>
-                                </div>
+                                {video.likes && (
+                                  <div className="flex flex-col text-right flex-shrink-0">
+                                    <span className="text-xs uppercase tracking-wider opacity-60 mb-1">Likes</span>
+                                    <span className="font-bold text-lg text-[#E8B04B]">{video.likes}</span>
+                                  </div>
+                                )}
                               </div>
                             </div>
                           ))}

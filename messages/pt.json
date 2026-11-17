@@ -104,6 +104,9 @@
   "Team": {
     "title": "Nossa Equipe",
     "subtitle": "Quem faz acontecer",
+    "partnersSubtitle": "Rede de Talentos",
+    "partnersTitle": "Editores Parceiros",
+    "partnersDescription": "Editores parceiros especialistas em alta retenção, ritmo dinâmico e storytelling visual para YouTube e Gaming.",
     "hoverContact": "Contato",
     "hoverProfile": "Ver Perfil",
     "andre": {
@@ -163,7 +166,7 @@
     },
     "bruno": {
       "name": "Bruno",
-      "role": "Editor Parceiro Especialista em Retenção",
+      "role": "Editor Especialista em Retenção",
       "bio": "Editor de vídeo especializado em Shorts, Minecraft e Roblox. Com mais de 134 milhões de visualizações geradas, já trabalhei com canais que alcançam 8% de todo o conteúdo de Minecraft no YouTube. Meu objetivo é transformar ideias em vídeos dinâmicos e de alta retenção.",
       "stats": {
         "videos": "135 Vídeos",
@@ -175,7 +178,7 @@
     },
     "thammy": {
       "name": "Thammy Catherine",
-      "role": "Editora Parceira Especialista em Gaming",
+      "role": "Editora Especialista em Gaming",
       "bio": "Apaixonada por edição de vídeos, transformei a criatividade na minha carreira. Especializada em conteúdo de gaming de alta retenção, foco em ritmo dinâmico e storytelling visual para prender a atenção do público desde o primeiro segundo.",
       "stats": {
         "videos": "28 Vídeos",
@@ -183,6 +186,22 @@
         "likes": "949.6K Likes"
       },
       "clientsTitle": "Clientes",
+      "topVideosTitle": "Vídeos em Destaque"
+    },
+    "elias": {
+      "name": "Elias Araujo",
+      "role": "Editor Especialista em Retenção",
+      "bio": "Editor de vídeo especializado em conteúdo de gaming. Com mais de 62 milhões de visualizações geradas, tenho foco em ritmo dinâmico e storytelling visual para prender a atenção do público desde o primeiro segundo. Meu objetivo é transformar ideias em vídeos dinâmicos, garantindo alta retenção e engajamento.",
+      "stats": {
+        "views": "62.08M Views"
+      },
+      "clientsTitle": "Especialidades",
+      "clients": [
+        "Gaming",
+        "Alta Retenção",
+        "Storytelling Visual",
+        "Ritmo Dinâmico"
+      ],
       "topVideosTitle": "Vídeos em Destaque"
     },
     "gabriel": {

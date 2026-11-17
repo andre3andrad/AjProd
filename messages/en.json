@@ -104,6 +104,9 @@
   "Team": {
     "title": "Our Team",
     "subtitle": "The minds behind AJ",
+    "partnersSubtitle": "Talent Network",
+    "partnersTitle": "Partner Editors",
+    "partnersDescription": "Partner editors specializing in high retention, dynamic pacing, and visual storytelling for YouTube and Gaming.",
     "hoverContact": "Contact",
     "hoverProfile": "View Profile",
     "andre": {
@@ -163,7 +166,7 @@
     },
     "bruno": {
       "name": "Bruno",
-      "role": "Retention Specialist Partner Editor",
+      "role": "Retention Specialist Editor",
       "bio": "Video editor specializing in Shorts, Minecraft, and Roblox content. With over 134M views generated, I've worked with channels reaching 8% of all Minecraft content on YouTube. My goal is to turn ambitious ideas into dynamic, high-retention videos.",
       "stats": {
         "videos": "135 Videos",
@@ -175,7 +178,7 @@
     },
     "thammy": {
       "name": "Thammy Catherine",
-      "role": "Gaming Specialist Partner Editor",
+      "role": "Gaming Specialist Editor",
       "bio": "Passionate about video editing, turning creativity into a full-time career. Specialized in high-retention gaming content, I focus on dynamic pacing and visual storytelling to keep viewers hooked from the very first second.",
       "stats": {
         "videos": "28 Videos",
@@ -183,6 +186,22 @@
         "likes": "949.6K Likes"
       },
       "clientsTitle": "Clients",
+      "topVideosTitle": "Top Videos"
+    },
+    "elias": {
+      "name": "Elias Araujo",
+      "role": "Retention Specialist Editor",
+      "bio": "Video editor specializing in gaming content. With over 62 million views generated, I focus on dynamic pacing and visual storytelling to capture the audience's attention from the very first second. My goal is to turn ideas into dynamic videos, ensuring high retention and engagement.",
+      "stats": {
+        "views": "62.08M Views"
+      },
+      "clientsTitle": "Specialties",
+      "clients": [
+        "Gaming",
+        "High Retention",
+        "Visual Storytelling",
+        "Dynamic Pacing"
+      ],
       "topVideosTitle": "Top Videos"
     },
     "gabriel": {
