@@ -104,6 +104,8 @@
   "Team": {
     "title": "Nossa Equipe",
     "subtitle": "Quem faz acontecer",
+    "hoverContact": "Contato",
+    "hoverProfile": "Ver Perfil",
     "andre": {
       "name": "André Andrade",
       "role": "Cofundador, Editor, Filmmaker & Especialista em IA",
@@ -161,7 +163,7 @@
     },
     "bruno": {
       "name": "Bruno",
-      "role": "Editor Especialista em Retenção",
+      "role": "Editor Parceiro Especialista em Retenção",
       "bio": "Editor de vídeo especializado em Shorts, Minecraft e Roblox. Com mais de 134 milhões de visualizações geradas, já trabalhei com canais que alcançam 8% de todo o conteúdo de Minecraft no YouTube. Meu objetivo é transformar ideias em vídeos dinâmicos e de alta retenção.",
       "stats": {
         "videos": "135 Vídeos",
@@ -173,7 +175,7 @@
     },
     "thammy": {
       "name": "Thammy Catherine",
-      "role": "Editora Especialista em Gaming",
+      "role": "Editora Parceira Especialista em Gaming",
       "bio": "Apaixonada por edição de vídeos, transformei a criatividade na minha carreira. Especializada em conteúdo de gaming de alta retenção, foco em ritmo dinâmico e storytelling visual para prender a atenção do público desde o primeiro segundo.",
       "stats": {
         "videos": "28 Vídeos",
@@ -182,6 +184,58 @@
       },
       "clientsTitle": "Clientes",
       "topVideosTitle": "Vídeos em Destaque"
+    },
+    "gabriel": {
+      "name": "Gabriel Duarte",
+      "role": "Desenvolvedor Full-Stack & Engenheiro de Dados",
+      "bio": "Desenvolvedor focado em transformar problemas reais em ferramentas simples, eficientes e escaláveis. Especialista em Python e SQL, Gabriel projeta bancos de dados robustos e aplica inteligência artificial para automatizar processos e otimizar sistemas. Atua de ponta a ponta no ciclo de desenvolvimento: da modelagem de dados e lógica das funcionalidades até a interface e testes. Mantendo um rigoroso controle de versionamento no GitHub, está em constante evolução para entregar soluções tecnológicas inteligentes.",
+      "clientsTitle": "Especialidades & Foco",
+      "clients": [
+        "Python & SQL",
+        "Inteligência Artificial",
+        "Automação de Sistemas",
+        "Modelagem de Dados"
+      ],
+      "profileBadge": "Engenharia de Dados & Full-Stack",
+      "profileTitle": "Soluções Tecnológicas Inteligentes & Escaláveis",
+      "profileSubtitle": "Do banco de dados à interface final, unindo engenharia de software, automação e inteligência artificial para transformar desafios em ferramentas eficientes.",
+      "pillarsTitle": "Pilares de Atuação",
+      "pillars": {
+        "p1Title": "Python & SQL",
+        "p1Desc": "Especialista na construção de lógicas de sistemas, pipelines e consultas otimizadas para máxima eficiência.",
+        "p2Title": "Inteligência Artificial",
+        "p2Desc": "Aplicação prática de IA para automatizar processos, acelerar fluxos de trabalho e otimizar sistemas.",
+        "p3Title": "Modelagem de Dados",
+        "p3Desc": "Projeto de bancos de dados robustos, seguros e estruturados para escalar com confiabilidade.",
+        "p4Title": "Ciclo Ponta a Ponta & GitHub",
+        "p4Desc": "Da modelagem e regras de negócio até interface, testes e controle rigoroso de versionamento."
+      }
+    },
+    "stefany": {
+      "name": "Stéfany Caroline",
+      "role": "Head de Growth & Gestão de Redes Sociais",
+      "bio": "Estrategista digital focada em expansão, engajamento e autoridade de marca. Na AJ., Stéfany lidera as frentes de Growth e Marketing, transformando perfis em verdadeiros ecossistemas de conversão. Do planejamento estratégico das postagens ao gerenciamento ativo das contas, ela une criatividade e análise de dados para conectar marcas ao público certo. Seu objetivo é impulsionar o crescimento orgânico, reter a atenção da audiência e garantir que cada conteúdo gere resultados de alto impacto.",
+      "clientsTitle": "Especialidades & Foco",
+      "clients": [
+        "Growth & Marketing",
+        "Gestão de Redes Sociais",
+        "Estratégia de Conteúdo",
+        "Análise & Conversão"
+      ],
+      "profileBadge": "Growth, Marketing & Social Media",
+      "profileTitle": "Perfis Transformados em Ecossistemas de Conversão",
+      "profileSubtitle": "Unindo criatividade e análise de dados para impulsionar o crescimento orgânico, fortalecer a autoridade de marca e gerar resultados de alto impacto.",
+      "pillarsTitle": "Pilares de Atuação",
+      "pillars": {
+        "p1Title": "Growth & Marketing",
+        "p1Desc": "Liderança estratégica focada em expansão de alcance, aquisição qualificada e autoridade de marca.",
+        "p2Title": "Gestão de Redes Sociais",
+        "p2Desc": "Do planejamento estratégico de postagens ao gerenciamento ativo das contas com consistência.",
+        "p3Title": "Estratégia de Conteúdo",
+        "p3Desc": "Criatividade direcionada para reter a atenção da audiência e conectar marcas ao público certo.",
+        "p4Title": "Análise & Conversão",
+        "p4Desc": "Leitura estratégica de métricas e dados para transformar engajamento orgânico em conversão."
+      }
     }
   }
 }

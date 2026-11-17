@@ -104,6 +104,8 @@
   "Team": {
     "title": "Our Team",
     "subtitle": "The minds behind AJ",
+    "hoverContact": "Contact",
+    "hoverProfile": "View Profile",
     "andre": {
       "name": "André Andrade",
       "role": "Co-founder, Editor, Filmmaker & AI Specialist",
@@ -161,7 +163,7 @@
     },
     "bruno": {
       "name": "Bruno",
-      "role": "Retention Specialist Editor",
+      "role": "Retention Specialist Partner Editor",
       "bio": "Video editor specializing in Shorts, Minecraft, and Roblox content. With over 134M views generated, I've worked with channels reaching 8% of all Minecraft content on YouTube. My goal is to turn ambitious ideas into dynamic, high-retention videos.",
       "stats": {
         "videos": "135 Videos",
@@ -173,7 +175,7 @@
     },
     "thammy": {
       "name": "Thammy Catherine",
-      "role": "Gaming Specialist Editor",
+      "role": "Gaming Specialist Partner Editor",
       "bio": "Passionate about video editing, turning creativity into a full-time career. Specialized in high-retention gaming content, I focus on dynamic pacing and visual storytelling to keep viewers hooked from the very first second.",
       "stats": {
         "videos": "28 Videos",
@@ -182,6 +184,58 @@
       },
       "clientsTitle": "Clients",
       "topVideosTitle": "Top Videos"
+    },
+    "gabriel": {
+      "name": "Gabriel Duarte",
+      "role": "Full-Stack Developer & Data Engineer",
+      "bio": "Developer focused on turning real-world problems into simple, efficient, and scalable tools. Specialized in Python and SQL, Gabriel designs robust databases and applies artificial intelligence to automate processes and optimize systems. He works end-to-end across the development lifecycle: from data modeling and feature logic to UI and testing. Maintaining strict version control on GitHub, he is constantly evolving to deliver intelligent technological solutions.",
+      "clientsTitle": "Specialties & Focus",
+      "clients": [
+        "Python & SQL",
+        "Artificial Intelligence",
+        "Systems Automation",
+        "Data Modeling"
+      ],
+      "profileBadge": "Data Engineering & Full-Stack",
+      "profileTitle": "Intelligent & Scalable Tech Solutions",
+      "profileSubtitle": "From database architecture to final interface, combining software engineering, automation, and AI to turn challenges into efficient tools.",
+      "pillarsTitle": "Core Pillars",
+      "pillars": {
+        "p1Title": "Python & SQL",
+        "p1Desc": "Specialist in building system logic, data pipelines, and optimized queries for peak efficiency.",
+        "p2Title": "Artificial Intelligence",
+        "p2Desc": "Practical AI application to automate processes, accelerate workflows, and optimize systems.",
+        "p3Title": "Data Modeling",
+        "p3Desc": "Designing robust, secure, and well-structured databases built to scale reliably.",
+        "p4Title": "End-to-End & GitHub",
+        "p4Desc": "From modeling and business logic to UI, testing, and disciplined version control."
+      }
+    },
+    "stefany": {
+      "name": "Stéfany Caroline",
+      "role": "Head of Growth & Social Media Management",
+      "bio": "Digital strategist focused on brand expansion, engagement, and authority. At AJ., Stéfany leads Growth and Marketing initiatives, turning profiles into true conversion ecosystems. From strategic post planning to active account management, she blends creativity and data analysis to connect brands with the right audience. Her goal is to drive organic growth, retain viewer attention, and ensure every piece of content delivers high-impact results.",
+      "clientsTitle": "Specialties & Focus",
+      "clients": [
+        "Growth & Marketing",
+        "Social Media Management",
+        "Content Strategy",
+        "Analytics & Conversion"
+      ],
+      "profileBadge": "Growth, Marketing & Social Media",
+      "profileTitle": "Profiles Built Into Conversion Ecosystems",
+      "profileSubtitle": "Combining creativity and data analytics to drive organic growth, strengthen brand authority, and deliver high-impact results.",
+      "pillarsTitle": "Core Pillars",
+      "pillars": {
+        "p1Title": "Growth & Marketing",
+        "p1Desc": "Strategic leadership focused on expanding reach, qualified growth, and brand authority.",
+        "p2Title": "Social Media Management",
+        "p2Desc": "From strategic content planning to active account management with strong consistency.",
+        "p3Title": "Content Strategy",
+        "p3Desc": "Purpose-driven creativity to retain audience attention and connect brands with the right people.",
+        "p4Title": "Analytics & Conversion",
+        "p4Desc": "Strategic reading of metrics and data to turn organic engagement into real conversion."
+      }
     }
   }
 }

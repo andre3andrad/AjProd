@@ -2,7 +2,26 @@
 
 import { useTranslations } from 'next-intl';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PlayCircle, X, Mail, MessageSquare, Sparkles, Send, ArrowUpRight, Zap, Target, Film, Briefcase } from 'lucide-react';
+import {
+  PlayCircle,
+  X,
+  Mail,
+  MessageSquare,
+  Sparkles,
+  Send,
+  ArrowUpRight,
+  Zap,
+  Target,
+  Film,
+  Briefcase,
+  Code2,
+  Database,
+  GitBranch,
+  TrendingUp,
+  Share2,
+  BarChart3,
+  UserCheck,
+} from 'lucide-react';
 import { useState } from 'react';
 
 const InstagramIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
@@ -27,13 +46,32 @@ export default function TeamSection() {
   const t = useTranslations('Team');
   const [activeMember, setActiveMember] = useState<string | null>(null);
 
-  const teamMembers = [
+  type ModalType = 'contact' | 'videos' | 'profile';
+
+  interface TeamMember {
+    id: string;
+    image: string;
+    imagePosition?: string;
+    clients?: string[];
+    useTranslatedClients?: boolean;
+    hasStats: boolean;
+    modalType: ModalType;
+    email?: string;
+    phone?: string;
+    whatsappUrl?: string;
+    instagram?: string;
+    instagramUrl?: string;
+    videos: { id: string; views: string; likes: string }[];
+    pillarIcons?: typeof Code2[];
+  }
+
+  const teamMembers: TeamMember[] = [
     {
       id: 'andre',
       image: '/images/andre.jpg',
       clients: ['Direção & Filmmaking', 'Inteligência Artificial', 'Sense Produtora', 'Color Grading'],
       hasStats: false,
-      isContactOnly: true,
+      modalType: 'contact',
       email: 'aj.prodinc@gmail.com',
       phone: '+55 11 992874209',
       whatsappUrl: 'https://wa.me/5511992874209?text=Ol%C3%A1%20Andr%C3%A9,%20vim%20pelo%20site%20da%20AJ%20e%20gostaria%20de%20conversar!',
@@ -46,7 +84,7 @@ export default function TeamSection() {
       image: '/images/joao.jpg',
       clients: ['Roteiro & Storytelling', 'Alta Retenção', 'Tecnologia & IA', 'Estratégia Viral'],
       hasStats: false,
-      isContactOnly: true,
+      modalType: 'contact',
       email: 'joaohsqa@gmail.com',
       phone: '+55 43 9872-4110',
       whatsappUrl: 'https://wa.me/554398724110?text=Ol%C3%A1%20Jo%C3%A3o,%20vim%20pelo%20site%20da%20AJ%20e%20gostaria%20de%20conversar!',
@@ -57,7 +95,7 @@ export default function TeamSection() {
       image: '/images/bruno.png',
       clients: ['@Dumbck', '@SilverBlox_', '@PlayzKnoxy', '@Zoomy_prota'],
       hasStats: true,
-      isContactOnly: false,
+      modalType: 'videos',
       videos: [
         { id: '9CN1pY9_rWA', views: '12.11M', likes: '706.3K' },
         { id: '2LZe-XBr5QI', views: '10.65M', likes: '329.4K' }
@@ -68,15 +106,39 @@ export default function TeamSection() {
       image: '/images/thammy.png',
       clients: ['@Silver', '@Chewy', '@Dave Blox', '@Vixy Blox'],
       hasStats: true,
-      isContactOnly: false,
+      modalType: 'videos',
       videos: [
         { id: 'H5k4KVm3Mcw', views: '4.69M', likes: '31.1K' },
         { id: 'c74FEFX5HlM', views: '4.55M', likes: '110.8K' }
       ]
+    },
+    {
+      id: 'gabriel',
+      image: '/images/gabriel.jpg',
+      useTranslatedClients: true,
+      hasStats: false,
+      modalType: 'profile',
+      videos: [],
+      pillarIcons: [Code2, Sparkles, Database, GitBranch]
+    },
+    {
+      id: 'stefany',
+      image: '/images/stefany.jpg',
+      imagePosition: 'object-top',
+      useTranslatedClients: true,
+      hasStats: false,
+      modalType: 'profile',
+      videos: [],
+      pillarIcons: [TrendingUp, Share2, Target, BarChart3]
     }
   ];
 
   const selectedMember = teamMembers.find(m => m.id === activeMember);
+  const selectedClients = selectedMember
+    ? selectedMember.useTranslatedClients
+      ? (t.raw(`${selectedMember.id}.clients`) as string[])
+      : (selectedMember.clients ?? [])
+    : [];
 
   return (
     <section id="team" className="w-full bg-[#15171B] text-[#F4F2ED] py-24 md:py-32 relative overflow-hidden">
@@ -99,7 +161,7 @@ export default function TeamSection() {
         </motion.div>
 
         {/* Team Grid / Circular Avatars */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-8 lg:gap-8 max-w-7xl mx-auto justify-items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 max-w-5xl mx-auto justify-items-center">
           {teamMembers.map((member, idx) => (
             <motion.div 
               key={member.id}
@@ -117,15 +179,22 @@ export default function TeamSection() {
                 <img 
                   src={member.image} 
                   alt={t(`${member.id}.name`)} 
-                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 bg-white/5"
+                  className={`w-full h-full object-cover ${member.imagePosition ?? 'object-center'} transform group-hover:scale-105 transition-transform duration-700 bg-white/5`}
                   onError={(e) => e.currentTarget.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"}
                 />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  {member.isContactOnly ? (
+                  {member.modalType === 'contact' ? (
                     <div className="flex flex-col items-center gap-1.5">
                       <MessageSquare className="text-[#E8B04B] w-9 h-9" />
                       <span className="text-[10px] font-bold uppercase tracking-wider text-[#E8B04B] bg-black/80 px-2.5 py-0.5 rounded-full border border-[#E8B04B]/30">
-                        Contato
+                        {t('hoverContact')}
+                      </span>
+                    </div>
+                  ) : member.modalType === 'profile' ? (
+                    <div className="flex flex-col items-center gap-1.5">
+                      <UserCheck className="text-[#E8B04B] w-9 h-9" />
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#E8B04B] bg-black/80 px-2.5 py-0.5 rounded-full border border-[#E8B04B]/30">
+                        {t('hoverProfile')}
                       </span>
                     </div>
                   ) : (
@@ -173,7 +242,7 @@ export default function TeamSection() {
                     <img 
                       src={selectedMember.image} 
                       alt={t(`${selectedMember.id}.name`)} 
-                      className="w-32 h-32 rounded-full object-cover mb-6 border-2 border-[#E8B04B] shadow-xl"
+                      className={`w-32 h-32 rounded-full object-cover ${selectedMember.imagePosition ?? 'object-center'} mb-6 border-2 border-[#E8B04B] shadow-xl`}
                       onError={(e) => e.currentTarget.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"}
                     />
                     <h3 className="font-archivo font-black text-3xl md:text-4xl text-[#E8B04B] mb-2">{t(`${selectedMember.id}.name`)}</h3>
@@ -203,7 +272,7 @@ export default function TeamSection() {
                     <div>
                       <h4 className="font-bold text-sm uppercase tracking-widest opacity-60 mb-4">{t(`${selectedMember.id}.clientsTitle`)}</h4>
                       <div className="flex flex-wrap gap-2">
-                        {selectedMember.clients.map(client => (
+                        {selectedClients.map(client => (
                           <span key={client} className="px-3 py-1.5 bg-white/10 rounded-full text-sm font-medium border border-white/5">
                             {client}
                           </span>
@@ -212,8 +281,8 @@ export default function TeamSection() {
                     </div>
                   </div>
 
-                  {/* Right Column: Either Contact Hub (for André & João) or Embedded Videos / Showreel */}
-                  {selectedMember.isContactOnly ? (
+                  {/* Right Column: Contact Hub, Profile Pillars, or Embedded Videos */}
+                  {selectedMember.modalType === 'contact' ? (
                     <div className="lg:col-span-2 p-8 md:p-10 flex flex-col justify-between space-y-8">
                       {/* Header with status badge */}
                       <div>
@@ -428,6 +497,49 @@ export default function TeamSection() {
                           <span>WhatsApp Direto</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
+                      </div>
+                    </div>
+                  ) : selectedMember.modalType === 'profile' ? (
+                    /* Right Column: Specialties & Pillars Showcase (Gabriel & Stéfany) */
+                    <div className="lg:col-span-2 p-8 md:p-10 flex flex-col justify-center space-y-8">
+                      <div>
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8B04B]/10 border border-[#E8B04B]/25 text-[#E8B04B] text-xs font-bold uppercase tracking-wider mb-4">
+                          <span className="w-2 h-2 rounded-full bg-[#E8B04B]" />
+                          {t(`${selectedMember.id}.profileBadge`)}
+                        </div>
+                        <h4 className="font-archivo font-black text-3xl md:text-4xl text-white mb-3">
+                          {t(`${selectedMember.id}.profileTitle`)}
+                        </h4>
+                        <p className="text-white/70 text-sm md:text-base leading-relaxed max-w-2xl font-inter">
+                          {t(`${selectedMember.id}.profileSubtitle`)}
+                        </p>
+                      </div>
+
+                      <div>
+                        <h5 className="font-bold text-xs uppercase tracking-widest text-white/50 mb-4">
+                          {t(`${selectedMember.id}.pillarsTitle`)}
+                        </h5>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                          {(['p1', 'p2', 'p3', 'p4'] as const).map((pillarKey, idx) => {
+                            const IconComponent = selectedMember.pillarIcons?.[idx] ?? Sparkles;
+                            return (
+                              <div
+                                key={pillarKey}
+                                className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/[0.05] via-white/[0.02] to-transparent border border-white/10 hover:border-[#E8B04B]/40 p-6 transition-all group shadow-lg"
+                              >
+                                <div className="w-11 h-11 rounded-xl bg-[#E8B04B]/15 border border-[#E8B04B]/30 flex items-center justify-center text-[#E8B04B] mb-4 group-hover:scale-110 transition-transform">
+                                  <IconComponent className="w-5 h-5" />
+                                </div>
+                                <h6 className="font-archivo font-bold text-lg text-white mb-2">
+                                  {t(`${selectedMember.id}.pillars.${pillarKey}Title`)}
+                                </h6>
+                                <p className="text-sm text-white/70 leading-relaxed font-inter">
+                                  {t(`${selectedMember.id}.pillars.${pillarKey}Desc`)}
+                                </p>
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
                     </div>
                   ) : (
