@@ -14,9 +14,6 @@ import {
   Target,
   Film,
   Briefcase,
-  Code2,
-  Database,
-  GitBranch,
   TrendingUp,
   Share2,
   BarChart3,
@@ -70,7 +67,7 @@ export default function TeamSection() {
     instagram?: string;
     instagramUrl?: string;
     videos: MemberVideo[];
-    pillarIcons?: typeof Code2[];
+    pillarIcons?: typeof TrendingUp[];
   }
 
   const coreTeamMembers: TeamMember[] = [
@@ -107,16 +104,6 @@ export default function TeamSection() {
       modalType: 'profile',
       videos: [],
       pillarIcons: [TrendingUp, Share2, Target, BarChart3]
-    },
-    {
-      id: 'gabriel',
-      image: '/images/gabriel.jpg',
-      imagePosition: 'object-top',
-      useTranslatedClients: true,
-      hasStats: false,
-      modalType: 'profile',
-      videos: [],
-      pillarIcons: [Code2, Sparkles, Database, GitBranch]
     }
   ];
 
@@ -235,7 +222,7 @@ export default function TeamSection() {
         </motion.div>
 
         {/* Core Team Grid / Circular Avatars */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-8 lg:gap-8 max-w-7xl mx-auto justify-items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 max-w-5xl mx-auto justify-items-center">
           {coreTeamMembers.map((member, idx) => renderMemberCard(member, idx))}
         </div>
 
@@ -556,7 +543,7 @@ export default function TeamSection() {
                       </div>
                     </div>
                   ) : selectedMember.modalType === 'profile' ? (
-                    /* Right Column: Specialties & Pillars Showcase (Gabriel & Stéfany) */
+                    /* Right Column: Specialties & Pillars Showcase (Stéfany) */
                     <div className="lg:col-span-2 p-8 md:p-10 flex flex-col justify-center space-y-8">
                       <div>
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8B04B]/10 border border-[#E8B04B]/25 text-[#E8B04B] text-xs font-bold uppercase tracking-wider mb-4">

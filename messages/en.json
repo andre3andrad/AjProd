@@ -204,32 +204,6 @@
       ],
       "topVideosTitle": "Top Videos"
     },
-    "gabriel": {
-      "name": "Gabriel Duarte",
-      "role": "Full-Stack Developer & Data Engineer",
-      "bio": "Developer focused on turning real-world problems into simple, efficient, and scalable tools. Specialized in Python and SQL, Gabriel designs robust databases and applies artificial intelligence to automate processes and optimize systems. He works end-to-end across the development lifecycle: from data modeling and feature logic to UI and testing. Maintaining strict version control on GitHub, he is constantly evolving to deliver intelligent technological solutions.",
-      "clientsTitle": "Specialties & Focus",
-      "clients": [
-        "Python & SQL",
-        "Artificial Intelligence",
-        "Systems Automation",
-        "Data Modeling"
-      ],
-      "profileBadge": "Data Engineering & Full-Stack",
-      "profileTitle": "Intelligent & Scalable Tech Solutions",
-      "profileSubtitle": "From database architecture to final interface, combining software engineering, automation, and AI to turn challenges into efficient tools.",
-      "pillarsTitle": "Core Pillars",
-      "pillars": {
-        "p1Title": "Python & SQL",
-        "p1Desc": "Specialist in building system logic, data pipelines, and optimized queries for peak efficiency.",
-        "p2Title": "Artificial Intelligence",
-        "p2Desc": "Practical AI application to automate processes, accelerate workflows, and optimize systems.",
-        "p3Title": "Data Modeling",
-        "p3Desc": "Designing robust, secure, and well-structured databases built to scale reliably.",
-        "p4Title": "End-to-End & GitHub",
-        "p4Desc": "From modeling and business logic to UI, testing, and disciplined version control."
-      }
-    },
     "stefany": {
       "name": "Stéfany Caroline",
       "role": "Head of Growth & Social Media Management",

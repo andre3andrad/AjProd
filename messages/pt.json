@@ -204,32 +204,6 @@
       ],
       "topVideosTitle": "Vídeos em Destaque"
     },
-    "gabriel": {
-      "name": "Gabriel Duarte",
-      "role": "Desenvolvedor Full-Stack & Engenheiro de Dados",
-      "bio": "Desenvolvedor focado em transformar problemas reais em ferramentas simples, eficientes e escaláveis. Especialista em Python e SQL, Gabriel projeta bancos de dados robustos e aplica inteligência artificial para automatizar processos e otimizar sistemas. Atua de ponta a ponta no ciclo de desenvolvimento: da modelagem de dados e lógica das funcionalidades até a interface e testes. Mantendo um rigoroso controle de versionamento no GitHub, está em constante evolução para entregar soluções tecnológicas inteligentes.",
-      "clientsTitle": "Especialidades & Foco",
-      "clients": [
-        "Python & SQL",
-        "Inteligência Artificial",
-        "Automação de Sistemas",
-        "Modelagem de Dados"
-      ],
-      "profileBadge": "Engenharia de Dados & Full-Stack",
-      "profileTitle": "Soluções Tecnológicas Inteligentes & Escaláveis",
-      "profileSubtitle": "Do banco de dados à interface final, unindo engenharia de software, automação e inteligência artificial para transformar desafios em ferramentas eficientes.",
-      "pillarsTitle": "Pilares de Atuação",
-      "pillars": {
-        "p1Title": "Python & SQL",
-        "p1Desc": "Especialista na construção de lógicas de sistemas, pipelines e consultas otimizadas para máxima eficiência.",
-        "p2Title": "Inteligência Artificial",
-        "p2Desc": "Aplicação prática de IA para automatizar processos, acelerar fluxos de trabalho e otimizar sistemas.",
-        "p3Title": "Modelagem de Dados",
-        "p3Desc": "Projeto de bancos de dados robustos, seguros e estruturados para escalar com confiabilidade.",
-        "p4Title": "Ciclo Ponta a Ponta & GitHub",
-        "p4Desc": "Da modelagem e regras de negócio até interface, testes e controle rigoroso de versionamento."
-      }
-    },
     "stefany": {
       "name": "Stéfany Caroline",
       "role": "Head de Growth & Gestão de Redes Sociais",
