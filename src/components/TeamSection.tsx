@@ -60,6 +60,7 @@ export default function TeamSection() {
     useTranslatedClients?: boolean;
     hasStats: boolean;
     hasDetailedStats?: boolean;
+    hidden?: boolean;
     modalType: ModalType;
     email?: string;
     phone?: string;
@@ -115,6 +116,7 @@ export default function TeamSection() {
       clients: ['@Silver', '@Chewy', '@Dave Blox', '@Vixy Blox'],
       hasStats: true,
       hasDetailedStats: true,
+      hidden: true, // Temporarily deactivated
       modalType: 'videos',
       videos: [
         { id: 'H5k4KVm3Mcw', views: '4.69M', likes: '31.1K' },
@@ -148,7 +150,9 @@ export default function TeamSection() {
     }
   ];
 
-  const allMembers = [...coreTeamMembers, ...partnerEditors];
+  const visibleCoreTeamMembers = coreTeamMembers.filter(member => !member.hidden);
+  const visiblePartnerEditors = partnerEditors.filter(member => !member.hidden);
+  const allMembers = [...visibleCoreTeamMembers, ...visiblePartnerEditors];
   const selectedMember = allMembers.find(m => m.id === activeMember);
   const selectedClients = selectedMember
     ? selectedMember.useTranslatedClients
@@ -223,7 +227,7 @@ export default function TeamSection() {
 
         {/* Core Team Grid / Circular Avatars */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 max-w-5xl mx-auto justify-items-center">
-          {coreTeamMembers.map((member, idx) => renderMemberCard(member, idx))}
+          {visibleCoreTeamMembers.map((member, idx) => renderMemberCard(member, idx))}
         </div>
 
         {/* Partner Editors Section */}
@@ -244,8 +248,12 @@ export default function TeamSection() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 max-w-5xl mx-auto justify-items-center">
-            {partnerEditors.map((member, idx) => renderMemberCard(member, idx))}
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 ${
+              visiblePartnerEditors.length === 2 ? 'lg:grid-cols-2 max-w-3xl' : 'lg:grid-cols-3 max-w-5xl'
+            } gap-10 md:gap-12 mx-auto justify-items-center`}
+          >
+            {visiblePartnerEditors.map((member, idx) => renderMemberCard(member, idx))}
           </div>
         </div>
       </div>
