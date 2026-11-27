@@ -50,12 +50,14 @@ export default function TeamSection() {
     views: string;
     likes?: string;
     title?: string;
+    aspect?: 'shorts' | 'video';
   }
 
   interface TeamMember {
     id: string;
     image: string;
     imagePosition?: string;
+    imageZoom?: boolean;
     clients?: string[];
     useTranslatedClients?: boolean;
     hasStats: boolean;
@@ -147,6 +149,32 @@ export default function TeamSection() {
         { id: '9WD5VabXIlg', views: '7.98M', title: 'BACON Turns Into Steal an Egg BOSS!' },
         { id: 'ixN_RVD3dBc', views: '6.34M', title: 'Steal an Egg, But ONLY FASTEST Get a DATE!' }
       ]
+    },
+    {
+      id: 'juliana',
+      image: '/images/juliana.jpg',
+      imagePosition: 'object-center',
+      imageZoom: true,
+      useTranslatedClients: true,
+      hasStats: true,
+      hasDetailedStats: true,
+      modalType: 'videos',
+      videos: [
+        {
+          id: 'p8mcs6xiico',
+          views: '587.73K',
+          likes: '15.55K',
+          title: '50 ERROS QUE TODO PLAYER FAZ NO ROBLOX RIVALS!',
+          aspect: 'video'
+        },
+        {
+          id: 'w8FHJEa3kVM',
+          views: '275.16K',
+          likes: '5.95K',
+          title: 'O DONO ME DEU PODERES DE ADMIN NO ROUBE UM OVO... (Roblox)',
+          aspect: 'video'
+        }
+      ]
     }
   ];
 
@@ -177,7 +205,9 @@ export default function TeamSection() {
         <img
           src={member.image}
           alt={t(`${member.id}.name`)}
-          className={`w-full h-full object-cover ${member.imagePosition ?? 'object-center'} transform group-hover:scale-105 transition-transform duration-700 bg-white/5`}
+          className={`w-full h-full object-cover ${member.imagePosition ?? 'object-center'} transform ${
+            member.imageZoom ? 'scale-[1.14] group-hover:scale-[1.20]' : 'group-hover:scale-105'
+          } transition-transform duration-700 bg-white/5`}
           onError={(e) => e.currentTarget.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"}
         />
         <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -288,12 +318,16 @@ export default function TeamSection() {
                 <div className="grid grid-cols-1 lg:grid-cols-3">
                   {/* Left Column: Image & Bio */}
                   <div className="lg:col-span-1 p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-white/10 bg-white/5">
-                    <img 
-                      src={selectedMember.image} 
-                      alt={t(`${selectedMember.id}.name`)} 
-                      className={`w-32 h-32 rounded-full object-cover ${selectedMember.imagePosition ?? 'object-center'} mb-6 border-2 border-[#E8B04B] shadow-xl`}
-                      onError={(e) => e.currentTarget.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"}
-                    />
+                    <div className="w-32 h-32 rounded-full overflow-hidden mb-6 border-2 border-[#E8B04B] shadow-xl">
+                      <img 
+                        src={selectedMember.image} 
+                        alt={t(`${selectedMember.id}.name`)} 
+                        className={`w-full h-full object-cover ${selectedMember.imagePosition ?? 'object-center'} ${
+                          selectedMember.imageZoom ? 'scale-[1.14]' : ''
+                        }`}
+                        onError={(e) => e.currentTarget.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"}
+                      />
+                    </div>
                     <h3 className="font-archivo font-black text-3xl md:text-4xl text-[#E8B04B] mb-2">{t(`${selectedMember.id}.name`)}</h3>
                     <p className="text-xs md:text-sm font-bold uppercase tracking-widest opacity-60 mb-6">{t(`${selectedMember.id}.role`)}</p>
                     
@@ -602,14 +636,18 @@ export default function TeamSection() {
                       </h4>
                       
                       {selectedMember.videos && selectedMember.videos.length > 0 ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div
+                          className={`grid grid-cols-1 ${
+                            selectedMember.videos.some(video => video.aspect === 'video') ? '' : 'sm:grid-cols-2'
+                          } gap-6`}
+                        >
                           {selectedMember.videos.map(video => (
                             <div key={video.id} className="bg-white/5 rounded-2xl overflow-hidden border border-white/5 group hover:border-white/20 transition-colors flex flex-col">
-                              <div className="aspect-[9/16] relative bg-black flex-1">
+                              <div className={`${video.aspect === 'video' ? 'aspect-video' : 'aspect-[9/16]'} relative bg-black flex-1`}>
                                 <iframe 
                                   className="w-full h-full absolute inset-0"
                                   src={`https://www.youtube.com/embed/${video.id}?autoplay=0&controls=1&rel=0&modestbranding=1`}
-                                  title="YouTube video player" 
+                                  title={video.title || 'YouTube video player'} 
                                   frameBorder="0" 
                                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                                   allowFullScreen

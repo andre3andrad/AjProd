@@ -204,6 +204,24 @@
       ],
       "topVideosTitle": "Vídeos em Destaque"
     },
+    "juliana": {
+      "name": "Juliana Bricio",
+      "role": "Editora Especialista em Storytelling & Retenção",
+      "bio": "Editora de vídeo desde 2021, especializada em conteúdo dinâmico, storytelling visual e alta retenção. Com forte atuação no mercado de gaming e vivência em agência, domina a construção de narrativas que prendem a atenção do público desde os primeiros segundos — superando 1,85 milhão de visualizações em projetos para criadores de grande alcance. Na AJ., transforma gravações brutas em vídeos envolventes, combinando ritmo preciso e estética sob medida para maximizar o engajamento de cada projeto.",
+      "stats": {
+        "videos": "13 Vídeos",
+        "views": "1.86M Views",
+        "likes": "53.19K Likes"
+      },
+      "clientsTitle": "Clientes & Especialidades",
+      "clients": [
+        "@sirviniplays",
+        "Vixy Blox",
+        "Storytelling Visual",
+        "Alta Retenção"
+      ],
+      "topVideosTitle": "Vídeos em Destaque"
+    },
     "stefany": {
       "name": "Stéfany Caroline",
       "role": "Head de Growth & Gestão de Redes Sociais",
